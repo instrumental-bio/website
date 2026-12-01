@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instrumental</title>
+  <meta name="description" content="Instrumental builds better medicines by learning from human tissue.">
+  <meta property="og:title" content="Instrumental">
+  <meta property="og:description" content="Instrumental builds better medicines by learning from human tissue.">
+  <meta name="theme-color" content="#f0f0f0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f0f0;
+      --line: #ffffff;
+      --ink: #000000;
+      --muted: #525252;
+      --cell: 40px;
+      --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+    @media (max-width: 720px) { :root { --cell: 28px; } }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+    /* The deck's white grid on light gray, fixed to the viewport */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+    }
+    .cells { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .cells i {
+      position: absolute; width: var(--cell); height: var(--cell);
+      background: var(--line); opacity: 0;
+      animation: blink 5s ease-in-out forwards;
+    }
+    @keyframes blink { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+
+    body {
+      font-family: var(--sans);
+      min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: calc(var(--cell) * 2) calc(var(--cell) * 2) var(--cell);
+      gap: calc(var(--cell) * 2);
+    }
+    @media (max-width: 720px) { body { padding: var(--cell) var(--cell) calc(var(--cell) * 0.75); } }
+
+    /* Wordmark */
+    .wordmark { display: block; width: clamp(200px, 18vw, 280px); color: var(--ink); }
+    .wordmark svg { display: block; width: 100%; height: auto; }
+    .wordmark .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+    .wordmark .bar:nth-of-type(2) { animation-delay: 0.08s; }
+    .wordmark .bar:nth-of-type(3) { animation-delay: 0.16s; }
+    @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @media (max-width: 720px) { .wordmark { width: 180px; } }
+
+    /* About */
+    main { display: grid; grid-template-columns: calc(var(--cell) * 4) minmax(0, calc(var(--cell) * 18)); align-content: start; padding-top: var(--cell); }
+    .label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; padding-top: 0.8em; }
+    .lead { font-size: clamp(30px, 2.5vw, 40px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+    .sub { margin-top: 0.9em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--muted); letter-spacing: -0.01em; max-width: 34em; }
+
+    /* Rolling disease name at the end of the about sentence (left out entirely without JS or with reduced motion) */
+    .rot { display: none; }
+    .rot.on { display: inline; }
+    .slot { display: inline-block; height: 1.5em; line-height: 1.5; vertical-align: top; overflow: hidden; white-space: nowrap; color: var(--ink); transition: width 0.35s cubic-bezier(.2,.7,.2,1); }
+    .slot .w { display: inline-block; transition: transform 0.35s cubic-bezier(.2,.7,.2,1), opacity 0.35s; }
+    .slot .w.out { transform: translateY(-70%); opacity: 0; }
+    .slot .w.in { transform: translateY(70%); opacity: 0; transition: none; }
+    .measure { position: absolute; visibility: hidden; white-space: nowrap; pointer-events: none; }
+    @media (max-width: 720px) {
+      main { grid-template-columns: 1fr; gap: var(--cell); padding-top: 0; }
+      .lead { font-size: 24px; }
+      .sub { font-size: 17px; }
+    }
+
+    /* Careers button */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.75em;
+      margin-top: calc(var(--cell) * 1.5);
+      height: var(--cell); padding: 0 1.1em;
+      font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+      border: 1px solid var(--ink); background: var(--bg);
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
+    .btn span { transition: transform 0.15s; }
+    .btn:hover span { transform: translate(2px, -2px); }
+
+    /* Footer */
+    footer { font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: #8a8a8a; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cells { display: none; }
+      .wordmark .bar { animation: none; }
+      .rot.on { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cells" aria-hidden="true"></div>
+
+  <header>
+    <a class="wordmark" href="/" aria-label="Instrumental">
+      <svg role="img" aria-hidden="true" viewBox="0 0 1154 139" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<g>
+<path class="bar" d="M582.652 100.11H572.628V137.652H553V36H582.652V100.11Z" fill="currentColor"/>
+<path class="bar" d="M628.652 100.11H618.282V137.652H598V36H628.652V100.11Z" fill="currentColor"/>
+<path class="bar" d="M674.652 100.11H664.628V137.652H645V36H674.652V100.11Z" fill="currentColor"/>
+<g>
+<path d="M20.0448 137.344H0V0H20.0448V137.344Z" fill="currentColor"/>
+<path d="M62.0556 137.344V37.12H75.9756C77.213 37.12 78.0791 37.6768 78.5741 38.7904C79.1927 39.904 79.7495 41.5744 80.2445 43.8016C80.8631 46.4 81.4818 48.3797 82.1004 49.7408C82.8428 50.9781 84.0183 51.5968 85.6268 51.5968C86.7404 51.5968 87.6684 51.2875 88.4109 50.6688C89.277 49.9264 90.3287 48.7509 91.566 47.1424C94.2882 43.8016 97.1959 41.2032 100.289 39.3472C103.383 37.3675 107.899 36.3776 113.838 36.3776H115.694C126.83 36.3776 134.502 39.3472 138.708 45.2864C142.915 51.2256 145.019 59.2064 145.019 69.2288V137.344H126.459V78.5088C126.459 71.456 125.902 66.1355 124.788 62.5472C123.799 58.9589 121.881 56.4224 119.035 54.9376C116.189 53.4528 111.858 52.7104 106.043 52.7104H103.63C95.3399 52.7104 89.4007 54.752 85.8124 58.8352C82.3479 62.7947 80.6156 69.3525 80.6156 78.5088V137.344H62.0556Z" fill="currentColor"/>
+<path d="M215.473 138.272C202.852 138.272 192.706 135.797 185.035 130.848C177.487 125.899 173.156 119.588 172.042 111.917L189.86 107.834C190.85 112.783 193.448 116.557 197.655 119.155C201.862 121.754 208.049 123.053 216.215 123.053C223.763 123.053 229.207 121.939 232.548 119.712C236.013 117.485 237.745 114.02 237.745 109.318C237.745 105.483 236.693 102.513 234.59 100.41C232.61 98.1824 229.455 96.6357 225.124 95.7696L200.439 90.944C191.778 89.3355 185.406 86.4277 181.322 82.2208C177.363 78.0139 175.383 72.384 175.383 65.3312C175.383 55.8037 178.662 48.5653 185.22 43.616C191.902 38.6667 201.367 36.192 213.617 36.192C225.372 36.192 234.652 38.4192 241.457 42.8736C248.386 47.328 252.407 53.4528 253.521 61.248L236.817 65.1456C235.951 60.8149 233.724 57.4741 230.135 55.1232C226.547 52.6485 220.917 51.4112 213.246 51.4112C199.264 51.4112 192.273 55.68 192.273 64.2176C192.273 67.5584 193.201 70.0949 195.057 71.8272C196.913 73.5595 200.006 74.8587 204.337 75.7248L229.022 80.5504C237.436 82.2827 243.808 85.4997 248.138 90.2016C252.469 94.7797 254.634 100.781 254.634 108.205C254.634 117.114 251.417 124.352 244.983 129.92C238.549 135.488 228.712 138.272 215.473 138.272Z" fill="currentColor"/>
+<path d="M315.687 137.344C306.036 137.344 299.168 134.993 295.085 130.291C291.002 125.589 288.96 118.908 288.96 110.246V52.5248H270.215V37.12H282.093C285.434 37.12 287.661 35.7589 288.775 33.0368C290.012 30.1909 290.878 26.1077 291.373 20.7872C291.868 16.5803 292.487 13.4251 293.229 11.3216C293.972 9.21813 295.394 8.16639 297.498 8.16639H307.52V37.12H338.144V52.5248H307.52V107.834C307.52 113.278 308.448 116.99 310.304 118.97C312.16 120.949 315.563 121.939 320.512 121.939H338.144V137.344H315.687Z" fill="currentColor"/>
+<path d="M422.775 37.12V52.896H402.73C396.544 52.896 392.151 54.5045 389.553 57.7216C387.078 60.8149 385.841 65.7643 385.841 72.5696V137.344H367.281V37.12H379.716C380.953 37.12 381.819 37.7387 382.314 38.976C382.809 40.0896 383.242 41.8837 383.613 44.3584C383.985 46.7093 384.418 48.5035 384.913 49.7408C385.408 50.9781 386.336 51.5968 387.697 51.5968C388.686 51.5968 389.491 51.2256 390.109 50.4832C390.728 49.6171 391.285 48.3797 391.78 46.7712C393.017 43.8016 394.502 41.4507 396.234 39.7184C397.966 37.9861 400.936 37.12 405.143 37.12H422.775Z" fill="currentColor"/>
+<path d="M527.072 37.12V137.344H513.152C511.915 137.344 510.987 136.787 510.368 135.674C509.873 134.56 509.378 132.89 508.883 130.662C508.265 128.064 507.584 126.146 506.842 124.909C506.223 123.548 505.109 122.867 503.501 122.867C502.387 122.867 501.397 123.238 500.531 123.981C499.789 124.599 498.799 125.713 497.562 127.322C494.84 130.662 491.932 133.323 488.839 135.302C485.745 137.158 481.229 138.086 475.29 138.086H473.434C462.298 138.086 454.626 135.117 450.419 129.178C446.212 123.238 444.109 115.258 444.109 105.235V37.12H462.669V95.9552C462.669 103.008 463.164 108.329 464.154 111.917C465.267 115.505 467.247 118.042 470.093 119.526C472.939 121.011 477.269 121.754 483.085 121.754H485.498C493.788 121.754 499.665 119.774 503.13 115.814C506.718 111.731 508.512 105.111 508.512 95.9552V37.12H527.072Z" fill="currentColor"/>
+<path d="M717.795 86.8608C714.949 86.8608 713.526 88.5931 713.526 92.0576C713.526 102.575 715.939 110.37 720.765 115.443C725.59 120.516 733.138 123.053 743.408 123.053C756.276 123.053 763.7 118.97 765.68 110.803L783.497 115.629C782.26 122.434 778.053 127.94 770.877 132.147C763.824 136.23 754.667 138.272 743.408 138.272C727.446 138.272 715.506 133.941 707.587 125.28C699.668 116.495 695.709 103.998 695.709 87.7888C695.709 71.3323 699.792 58.6496 707.958 49.7408C716.125 40.7083 727.694 36.192 742.665 36.192C757.018 36.192 767.474 40.2133 774.032 48.256C780.713 56.1749 784.054 66.6923 784.054 79.808C784.054 85.2523 783.869 89.3973 783.497 92.2432H730.23C728.374 92.2432 726.951 91.9957 725.961 91.5008C725.095 91.0059 724.167 90.2635 723.177 89.2736C722.435 88.5312 721.631 87.9744 720.765 87.6032C720.022 87.1083 719.032 86.8608 717.795 86.8608ZM742.109 50.8544C732.705 50.8544 725.59 53.3291 720.765 58.2784C715.939 63.2277 713.526 69.7856 713.526 77.952C713.526 81.9115 714.949 83.8912 717.795 83.8912C719.032 83.8912 720.022 83.7056 720.765 83.3344C721.631 82.8395 722.435 82.2208 723.177 81.4784C724.291 80.4885 725.281 79.808 726.147 79.4368C727.137 78.9419 728.498 78.6944 730.23 78.6944H767.165V77.2096C767.165 68.3008 765.061 61.6811 760.854 57.3504C756.771 53.0197 750.522 50.8544 742.109 50.8544Z" fill="currentColor"/>
+<path d="M814.062 137.344V37.12H827.982C829.219 37.12 830.085 37.6768 830.58 38.7904C831.199 39.904 831.756 41.5744 832.251 43.8016C832.869 46.4 833.488 48.3797 834.107 49.7408C834.849 50.9781 836.025 51.5968 837.633 51.5968C838.747 51.5968 839.675 51.2875 840.417 50.6688C841.283 49.9264 842.335 48.7509 843.572 47.1424C846.294 43.8016 849.202 41.2032 852.295 39.3472C855.389 37.3675 859.905 36.3776 865.844 36.3776H867.7C878.836 36.3776 886.508 39.3472 890.715 45.2864C894.922 51.2256 897.025 59.2064 897.025 69.2288V137.344H878.465V78.5088C878.465 71.456 877.908 66.1355 876.795 62.5472C875.805 58.9589 873.887 56.4224 871.041 54.9376C868.195 53.4528 863.865 52.7104 858.049 52.7104H855.636C847.346 52.7104 841.407 54.752 837.819 58.8352C834.354 62.7947 832.622 69.3525 832.622 78.5088V137.344H814.062Z" fill="currentColor"/>
+<path d="M966.737 137.344C957.086 137.344 950.218 134.993 946.135 130.291C942.052 125.589 940.01 118.908 940.01 110.246V52.5248H921.265V37.12H933.143C936.484 37.12 938.711 35.7589 939.825 33.0368C941.062 30.1909 941.928 26.1077 942.423 20.7872C942.918 16.5803 943.537 13.4251 944.279 11.3216C945.021 9.21813 946.444 8.16639 948.548 8.16639H958.57V37.12H989.194V52.5248H958.57V107.834C958.57 113.278 959.498 116.99 961.354 118.97C963.21 120.949 966.613 121.939 971.562 121.939H989.194V137.344H966.737Z" fill="currentColor"/>
+<path d="M1044.87 138.272C1035.1 138.272 1027.73 135.859 1022.79 131.034C1017.84 126.208 1015.36 119.774 1015.36 111.731V107.091C1015.36 97.5637 1018.15 90.6347 1023.71 86.304C1029.28 81.9733 1037.88 79.808 1049.51 79.808H1058.23C1066.15 79.808 1071.6 78.88 1074.57 77.024C1077.66 75.0443 1079.21 71.5797 1079.21 66.6304C1079.21 61.4336 1077.66 57.7216 1074.57 55.4944C1071.47 53.1435 1066.09 51.968 1058.42 51.968C1052.11 51.968 1047.16 52.8341 1043.57 54.5664C1040.11 56.2987 1037.82 59.0827 1036.71 62.9184L1018.7 57.9072C1020.93 50.3595 1025.26 44.9152 1031.69 41.5744C1038.13 38.1099 1046.97 36.3776 1058.23 36.3776C1071.47 36.3776 1081.19 38.7904 1087.37 43.616C1093.68 48.3179 1096.84 56.1131 1096.84 67.0016V137.344H1084.4C1082.92 137.344 1081.87 136.787 1081.25 135.674C1080.63 134.56 1080.14 133.013 1079.76 131.034C1079.27 129.054 1078.71 127.569 1078.09 126.579C1077.48 125.466 1076.49 124.909 1075.12 124.909C1074.01 124.909 1073.02 125.28 1072.15 126.022C1071.29 126.641 1070.17 127.693 1068.81 129.178C1066.46 131.9 1063.86 134.127 1061.02 135.859C1058.3 137.468 1054.34 138.272 1049.14 138.272H1044.87ZM1062.13 123.053C1068.57 123.053 1073.02 121.754 1075.5 119.155C1077.97 116.557 1079.21 112.597 1079.21 107.277V85.7472C1079.21 82.7776 1078.28 81.2928 1076.42 81.2928C1075.43 81.2928 1074.63 81.6021 1074.01 82.2208C1073.39 82.8395 1072.65 83.7675 1071.78 85.0048C1070.17 87.3557 1068.38 89.2736 1066.4 90.7584C1064.55 92.1195 1061.64 92.9856 1057.68 93.3568L1052.67 93.728C1047.22 94.0992 1043.08 94.7179 1040.23 95.584C1037.51 96.4501 1035.59 97.8731 1034.48 99.8528C1033.36 101.833 1032.81 104.74 1032.81 108.576C1032.81 113.897 1034.04 117.67 1036.52 119.898C1038.99 122.001 1043.2 123.053 1049.14 123.053H1062.13Z" fill="currentColor"/>
+<path d="M1153.11 137.344H1134.55V0H1153.11V137.344Z" fill="currentColor"/>
+</g>
+</g>
+</g>
+</svg>
+    </a>
+  </header>
+
+  <main>
+    <p class="label">About</p>
+    <div>
+      <p class="lead">Instrumental builds better medicines by learning from human tissue.</p>
+      <p class="sub">We measure how the immune system responds to treatment, and use AI to turn the results into new therapies<span class="rot" aria-hidden="true"> for <span class="slot"><span class="w">ovarian cancer</span></span></span>.</p>
+      <a class="btn" href="#" target="_blank" rel="noopener">Join our team <span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+
+  <footer>© <span id="year">2026</span> Instrumental</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lightUpSquares = false; // set to true to bring back the grid squares that light up and fade
+
+    // Disease name that rolls at the end of the about sentence
+    if (motionOK) {
+      const words = ["ovarian cancer", "ulcerative colitis", "lung cancer", "liver fibrosis", "colorectal cancer", "psoriasis", "pancreatic cancer", "Crohn's disease", "lung fibrosis"];
+      const rot = document.querySelector('.rot');
+      const slot = rot.querySelector('.slot');
+      const word = slot.querySelector('.w');
+      const measure = document.createElement('span');
+      measure.className = 'measure';
+      measure.setAttribute('aria-hidden', 'true');
+      rot.parentNode.appendChild(measure);
+      const widthOf = w => { measure.textContent = w; return Math.ceil(measure.getBoundingClientRect().width); };
+      const fit = () => { slot.style.width = widthOf(word.textContent) + 'px'; };
+      let i = 0;
+      rot.classList.add('on');
+      document.fonts.ready.then(fit);
+      addEventListener('resize', fit);
+      setInterval(() => {
+        if (document.hidden) return;
+        i = (i + 1) % words.length;
+        const next = words[i];
+        slot.style.width = widthOf(next) + 'px';
+        word.classList.add('out');
+        setTimeout(() => {
+          word.textContent = next;
+          word.classList.remove('out');
+          word.classList.add('in');
+          void word.offsetWidth;
+          word.classList.remove('in');
+        }, 350);
+      }, 2600);
+    }
+
+    // A few grid cells light up and fade, at random
+    if (motionOK && lightUpSquares) {
+      const layer = document.querySelector('.cells');
+      const cell = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'));
+      const spawn = () => {
+        const c = cell(), cols = Math.floor(innerWidth / c), rows = Math.floor(innerHeight / c);
+        const el = document.createElement('i');
+        el.style.left = Math.floor(Math.random() * cols) * c + 'px';
+        el.style.top = Math.floor(Math.random() * rows) * c + 'px';
+        el.addEventListener('animationend', () => el.remove());
+        layer.appendChild(el);
+      };
+      for (let i = 0; i < 6; i++) setTimeout(spawn, i * 300);
+      setInterval(spawn, 700);
+    }
+  </script>
+</body>
+</html>
